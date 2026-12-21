@@ -1,0 +1,25 @@
+# Local full-stack run:  docker compose up --build
+# Frontend http://localhost:5173  ·  API http://localhost:8000/docs
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    volumes:
+      - learnloop-data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # The browser (not the container) calls the API, so localhost is right.
+        VITE_API_BASE: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  learnloop-data:
